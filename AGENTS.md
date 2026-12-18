@@ -13,6 +13,7 @@ Objetivo, alcance y principios: [docs/CONSTITUTION.md](docs/CONSTITUTION.md).
 | --- | --- |
 | [README.md](README.md) | Requisitos, comandos y uso local del repositorio |
 | [docs/CONSTITUTION.md](docs/CONSTITUTION.md) | Objetivo, alcance y principios del proyecto |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Mapa de capas, organización y decisiones estables de arquitectura |
 | [docs/ai-act.md](docs/ai-act.md) | Clasificación propuesta según el AI Act |
 | [docs/dpia.md](docs/dpia.md) | Evaluación de impacto en protección de datos |
 | [docs/security.md](docs/security.md) | Activos, actores, amenazas y mitigaciones |

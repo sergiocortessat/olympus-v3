@@ -64,6 +64,9 @@ Failed generation preserves an existing report.
 
 The default output is `solidity-metrics.html` in the current directory.
 The report lists the exact files that SCC counted.
+The report sets a gray `#808080` background on its top header (`header.hero`) in both light and dark themes.
+All other styling and data come from SCC and remain unchanged.
+If the SCC output does not contain the `header.hero` rule, the command fails before writing the report.
 
 ## Counting method
 
