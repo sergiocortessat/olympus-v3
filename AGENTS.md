@@ -5,6 +5,36 @@
 
 This file provides guidance to LLM tools when working with code in this repository.
 
+Objetivo, alcance y principios: [docs/CONSTITUTION.md](docs/CONSTITUTION.md).
+
+## Documentos
+
+| Documento | Qué responde |
+| --- | --- |
+| [README.md](README.md) | Requisitos, comandos y uso local del repositorio |
+| [docs/CONSTITUTION.md](docs/CONSTITUTION.md) | Objetivo, alcance y principios del proyecto |
+| [docs/ai-act.md](docs/ai-act.md) | Clasificación propuesta según el AI Act |
+| [docs/dpia.md](docs/dpia.md) | Evaluación de impacto en protección de datos |
+| [docs/security.md](docs/security.md) | Activos, actores, amenazas y mitigaciones |
+| [docs/system-card.md](docs/system-card.md) | Ficha del sistema: descripción, uso y límites |
+
+## Comandos
+
+- Lint: `pnpm run lint:check`
+- Formato: `pnpm run format:check`
+- Tests: `pnpm run test`
+- Instalar: `pnpm install`
+
+## Cómo se trabaja
+
+El flujo de entrega de este repositorio es **delivery-workflow** ([`.agents/skills/delivery-workflow/SKILL.md`](.agents/skills/delivery-workflow/SKILL.md)): el orquestador enruta cada tarea por sus skills de git y forge (`check-status`, `manage-issue`, `manage-branch`, `manage-pr`, `commit-changes`, `launch-push`) y el ciclo de spec/plan/tasks con subagentes. Empieza siempre con `check-status --gates`; en opencode, cursor o Claude Code el comando es `/delivery-workflow` (en Codex, `$delivery-workflow`).
+
+Modo team, rama base `staging`.
+
+## Idioma
+
+Documentación y comentarios en inglés; issues, PRs y respuestas en español; commits en inglés.
+
 ## Project Overview
 
 This is Olympus V3 (aka Bophades), a complete rewrite of the Olympus protocol using the Default Framework. It's a modular DeFi protocol built on Solidity that separates concerns through a Kernel-Module-Policy architecture.
@@ -225,11 +255,12 @@ Never stage unrelated files. If the worktree has unrelated modifications, leave 
 Repository skills live in [.agents/skills](.agents/skills). Read the relevant
 `SKILL.md` when its guidance applies.
 
-| Skill                                              | Purpose                                                                              |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [`test-write`](.agents/skills/test-write/SKILL.md) | Test writing guidance (file structure, modifiers, naming, error handling)            |
-| [`test-debug`](.agents/skills/test-debug/SKILL.md) | Test debugging guidance (verbosity levels, setUp() issues, trace output)             |
-| [`lint-fix`](.agents/skills/lint-fix/SKILL.md)     | Linter note resolution (deployed vs in-development contracts, suppression templates) |
+| Skill                                                           | Purpose                                                                              |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [`delivery-workflow`](.agents/skills/delivery-workflow/SKILL.md) | Task delivery flow: gates, issue, branch, spec/plan/tasks, PR and review             |
+| [`test-write`](.agents/skills/test-write/SKILL.md)              | Test writing guidance (file structure, modifiers, naming, error handling)            |
+| [`test-debug`](.agents/skills/test-debug/SKILL.md)              | Test debugging guidance (verbosity levels, setUp() issues, trace output)             |
+| [`lint-fix`](.agents/skills/lint-fix/SKILL.md)                  | Linter note resolution (deployed vs in-development contracts, suppression templates) |
 
 For SPDX defaults and license reviews of Solidity files, test fixtures, interfaces, templates and
 generators, use [`licensing`](.agents/skills/licensing/SKILL.md).
@@ -558,3 +589,19 @@ Common commands:
 - `git worktree list` - Show all worktrees
 - `git worktree add <path> <branch>` - Create new worktree for a branch
 - `git worktree remove <path>` - Delete a worktree
+
+<!-- delivery-workflow:context7 -->
+## Context7
+
+Antes de escribir código o configuración con estas librerías, consulta su documentación actual con Context7 (use context7) y respeta la versión que usa el proyecto:
+
+- @biomejs/biome
+- @solidity-parser/parser
+- @taplo/cli
+- ajv
+- prettier
+- prettier-plugin-solidity
+- rumdl
+
+Context7 envía el nombre de la librería y la pregunta a un servicio de terceros: no incluyas secretos, datos personales ni código privado en una consulta.
+<!-- /delivery-workflow:context7 -->
