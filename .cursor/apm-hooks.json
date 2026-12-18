@@ -1,0 +1,17 @@
+{
+  "beforeReadFile": [
+    {
+      "command": "node .cursor/hooks/rules-guard-cursor/scripts/rules-guard-cursor.mjs",
+      "timeout": 10,
+      "_apm_source": "venturars/delivery-workflow/rules-guard-cursor"
+    }
+  ],
+  "preToolUse": [
+    {
+      "command": "node .cursor/hooks/rules-guard-cursor/scripts/rules-guard-cursor.mjs",
+      "timeout": 10,
+      "matcher": "Shell",
+      "_apm_source": "venturars/delivery-workflow/rules-guard-cursor"
+    }
+  ]
+}

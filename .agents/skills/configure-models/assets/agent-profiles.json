@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "tiers": {
+    "heavy": "Pesado: el modelo más capaz que tengas.",
+    "standard": "Estándar: buen equilibrio entre calidad y coste.",
+    "light": "Ligero: el más rápido y barato.",
+    "second": "Segunda opinión: uno capaz y distinto del primer revisor."
+  },
+  "classify": {
+    "light": {
+      "why": "Señales de velocidad en el nombre: el modelo entra en el nivel ligero. Se compara el token entero, no una parte del nombre («gemini» no lleva «mini»).",
+      "tokens": [
+        "flash",
+        "mini",
+        "haiku",
+        "lite",
+        "nano",
+        "fast"
+      ]
+    },
+    "lowEffortSuffix": {
+      "why": "Un nombre que termina en esfuerzo bajo es una variante ligera del modelo.",
+      "tokens": [
+        "low"
+      ]
+    },
+    "notChat": {
+      "why": "Usos que no son chat (incrustación, audio, imagen, moderación): no entran en ningún nivel de capacidad.",
+      "tokens": [
+        "embed",
+        "embedding",
+        "whisper",
+        "tts",
+        "audio",
+        "image",
+        "moderation",
+        "realtime",
+        "transcribe"
+      ]
+    }
+  },
+  "excluded": {
+    "why": "Modelos que la persona no quiere que se propongan ni se apliquen, aunque su proveedor tenga base de transferencia. Admite ids exactos y, en opencode, «proveedor/*». La lista llega vacía.",
+    "models": []
+  },
+  "efforts": {
+    "why": "Los proveedores desaconsejan el esfuerzo más alto como punto de partida: es el más lento y el que más tokens gasta. Por eso ningún nivel lleva xhigh ni max por defecto; quien lo quiera lo sube aquí.",
+    "levels": {
+      "heavy": {
+        "level": "medium",
+        "why": "Razonamiento medio por defecto: un fallo aquí se repite en todas las rondas. Si hace falta más, se sube aquí."
+      },
+      "standard": {
+        "level": "low",
+        "why": "Razonamiento bajo: escribir código y tests a partir de una spec clara no necesita razonar más."
+      },
+      "light": {
+        "level": "low",
+        "why": "Tareas acotadas: razonar más solo añade espera."
+      },
+      "second": {
+        "level": "medium",
+        "why": "Segunda opinión con razonamiento medio: basta para ver fallos que el primer revisor no ve, con otro modelo."
+      }
+    }
+  },
+  "transfers": {
+    "why": "RGPD cap. V (art. 44 a 49): los datos personales solo salen de la UE/EEE con una base. La declara cada proveedor, que es quien recibe el texto, no cada modelo.",
+    "bases": {
+      "eee": "El proveedor procesa los datos en la UE/EEE: no hay transferencia (art. 44).",
+      "adecuacion": "País con decisión de adecuación de la Comisión (art. 45). En EE. UU., solo organizaciones de la lista del Marco de Privacidad de Datos.",
+      "clausulas": "Cláusulas contractuales tipo, Decisión de Ejecución 2021/914 (art. 46).",
+      "ninguna": "Sin base: no se aplica ningún modelo de este proveedor."
+    }
+  },
+  "agents": {
+    "concept-developer": {
+      "tier": "heavy",
+      "why": "Escribe la spec y el plan: un fallo se repite en todas las rondas."
+    },
+    "code-developer": {
+      "tier": "standard",
+      "why": "Escribe código a partir de una spec clara."
+    },
+    "code-tester": {
+      "tier": "standard",
+      "why": "Convierte los escenarios de la spec en tests."
+    },
+    "concept-tester": {
+      "tier": "standard",
+      "why": "Compara la documentación con el código al cerrar cada bloque: un modelo débil da falsos aprobados."
+    },
+    "legal-advisor": {
+      "tier": "heavy",
+      "why": "Responde dudas legales con su fuente: una respuesta mal leída acaba como requisito en la spec."
+    },
+    "pr-reviewer": {
+      "tier": "heavy",
+      "why": "Revisa la pull request: un fallo que no ve puede llegar a fusionarse."
+    },
+    "pr-second-reviewer": {
+      "tier": "second",
+      "differsFrom": "pr-reviewer",
+      "why": "Revisa la misma pull request con otro modelo, que ve otros fallos."
+    },
+    "repo-reader": {
+      "tier": "standard",
+      "why": "Lee y filtra el repositorio para la entrevista: con un modelo ligero, el resumen puede dejar fuera lo que importa y se pregunta lo que el repositorio ya responde."
+    },
+    "pr-judge": {
+      "tier": "heavy",
+      "why": "Contrasta las dos revisiones con el código y decide el resultado."
+    }
+  },
+  "skills": {
+    "delivery-workflow": {
+      "tier": "light",
+      "effort": "low",
+      "why": "Orquesta el ciclo: lanza scripts, rellena plantillas y decide el paso siguiente, y cada paso relee el chat. No escribe código ni la spec completa: un modelo rápido acorta cada paso."
+    }
+  },
+  "tools": {
+    "opencode": {
+      "name": "opencode",
+      "agentsDir": ".opencode/agents",
+      "extension": "md",
+      "providers": true,
+      "stripSkills": true,
+      "noEffort": "opencode solo admite el esfuerzo como sufijo del modelo (modelo#variante), sin validar que la variante exista: no se escribe."
+    },
+    "cursor": {
+      "name": "Cursor",
+      "vendor": "Anysphere (Cursor)",
+      "agentsDir": ".cursor/agents",
+      "extension": "md",
+      "distinctBy": "family",
+      "noEffort": "Cursor fija el esfuerzo en el nombre del modelo, no en un campo del agente: elígelo con --set."
+    },
+    "claude": {
+      "name": "Claude Code",
+      "vendor": "Anthropic",
+      "agentsDir": ".claude/agents",
+      "extension": "md",
+      "disallowedTools": {
+        "why": "Candidatas: herramientas integradas que los agentes del ciclo no usan. Claude Code carga el esquema de cada una en cada llamada del subagente; bloquearlas ahorra unos 16.000 tokens por llamada. apply quita las que nombra el cuerpo del agente o una skill que precarga. NotebookEdit no está: un proyecto con notebooks puede necesitarla. Solo en Claude Code: opencode envía al proveedor los campos del frontmatter que no conoce.",
+        "agents": [
+          "concept-developer",
+          "code-developer",
+          "code-tester",
+          "concept-tester"
+        ],
+        "tools": [
+          "Task",
+          "Agent",
+          "Artifact",
+          "ArtifactComments",
+          "ArtifactData",
+          "CronCreate",
+          "CronDelete",
+          "CronList",
+          "DesignSync",
+          "EnterWorktree",
+          "ExitWorktree",
+          "ListAgents",
+          "Monitor",
+          "PushNotification",
+          "RemoteTrigger",
+          "ReportFindings",
+          "ScheduleWakeup",
+          "SendMessage",
+          "TaskStop",
+          "Workflow",
+          "EnterPlanMode",
+          "ExitPlanMode"
+        ]
+      },
+      "aliases": [
+        "opus",
+        "sonnet",
+        "haiku"
+      ],
+      "effort": {
+        "key": "effort"
+      },
+      "skillsDir": ".claude/skills"
+    },
+    "codex": {
+      "name": "Codex",
+      "vendor": "OpenAI",
+      "agentsDir": ".codex/agents",
+      "extension": "toml",
+      "effort": {
+        "key": "model_reasoning_effort"
+      }
+    }
+  }
+}

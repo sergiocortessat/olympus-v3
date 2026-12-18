@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "beforeReadFile": [
+      {
+        "command": "node .cursor/hooks/rules-guard-cursor/scripts/rules-guard-cursor.mjs",
+        "timeout": 10
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "node .cursor/hooks/rules-guard-cursor/scripts/rules-guard-cursor.mjs",
+        "timeout": 10,
+        "matcher": "Shell"
+      }
+    ]
+  },
+  "version": 1
+}
