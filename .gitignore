@@ -65,3 +65,5 @@ dependencies
 
 # APM dependencies
 apm_modules/
+
+.scannerwork/
