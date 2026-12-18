@@ -67,3 +67,4 @@ dependencies
 apm_modules/
 
 .scannerwork/
+.codex/

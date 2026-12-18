@@ -1,0 +1,16 @@
+{
+  "files": {
+    "index.ts": "d39c5fe2a08cc2f1082c041020f528893a68f9b2e48a35cee97eac1a56727e58",
+    "lib/git-context.mjs": "578b7d7aa43a29e7340d91f12220fbf1b4c72ff973ecbc084a68263514ae643a",
+    "lib/shell.mjs": "9505a9fce355a4b7630a749e9ca0d87d14ed3b94b86f1967b735ba578fd82bb5",
+    "rules/r1-force-push.mjs": "6acccd547ded08009dd6394d502412a04a2b266bca776b4a3f3a74be42748f67",
+    "rules/r2-no-verify.mjs": "3c9a700a79925ef57c38fd3436d3bf5989a6b5416b402953b051efb93bb5002a",
+    "rules/r3-named-files.mjs": "bb56b90f1323062613c480b08e1da19882185ca4dff4c81d018172c9dcf14c7e",
+    "rules/r4-merge-by-person.mjs": "14f53b7b25dcf2f6ab1ac43f2ca765c0bf22d7ecec2b9a57c0f5f9e562c1cd00",
+    "rules/r5-env-file.mjs": "83ca59933acbb6ab19ac887ed82b0b77b88739059e92e6a15eb610a95229ab1d",
+    "rules/r6-empty-wait.mjs": "f4db91c87e5cdf37b1c4a2703b87134b9471d6565a3d8962e8895226b72acf07",
+    "rules/r7-encargo.mjs": "20c196853a8d6abd426e589282931caee2e95e3e6e615a0de7770e979eaed181",
+    "rules/r8-docs-by-concept.mjs": "07b3711f15e5b0e94c2fa0ca7011585710a63e43a006ae3a43709994ec8fe803",
+    "rules-guard.mjs": "8db583bb5501caf6fb98d48aacf6e9372d0c8a54fea0085e6a8d625212929ef1"
+  }
+}

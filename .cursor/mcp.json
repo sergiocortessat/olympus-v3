@@ -18,6 +18,23 @@
         "-y",
         "@upstash/context7-mcp@4.9.9"
       ]
+    },
+    "docs-rag": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--project",
+        "${workspaceFolder}/.docs-rag/app",
+        "python",
+        "-m",
+        "docs_rag.server",
+        "--root",
+        "${workspaceFolder}"
+      ],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": "${workspaceFolder}/.docs-rag/venv"
+      }
     }
   }
 }

@@ -1,47 +1,63 @@
 {
-    "mcpServers": {
-        "coderabbitai": {
-            "args": [
-                "coderabbitai-mcp@latest"
-            ],
-            "command": "npx",
-            "env": {
-                "GITHUB_PAT": "${MCP_GITHUB_PAT}"
-            },
-            "type": "stdio"
-        },
-        "etherscan": {
-            "headers": {
-                "Authorization": "Bearer ${MCP_ETHERSCAN_API_KEY}"
-            },
-            "type": "http",
-            "url": "https://mcp.etherscan.io/mcp/"
-        },
-        "github": {
-            "headers": {
-                "Authorization": "Bearer ${MCP_GITHUB_PAT}"
-            },
-            "type": "http",
-            "url": "https://api.githubcopilot.com/mcp/"
-        },
-        "eur-lex": {
-            "type": "stdio",
-            "command": "npx",
-            "args": [
-                "-y",
-                "@cyanheads/eur-lex-mcp-server@0.21.0"
-            ]
-        },
-        "context7": {
-            "type": "stdio",
-            "command": "npx",
-            "env": {
-                "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
-            },
-            "args": [
-                "-y",
-                "@upstash/context7-mcp@4.9.9"
-            ]
-        }
+  "mcpServers": {
+    "coderabbitai": {
+      "args": [
+        "coderabbitai-mcp@latest"
+      ],
+      "command": "npx",
+      "env": {
+        "GITHUB_PAT": "${MCP_GITHUB_PAT}"
+      },
+      "type": "stdio"
+    },
+    "etherscan": {
+      "headers": {
+        "Authorization": "Bearer ${MCP_ETHERSCAN_API_KEY}"
+      },
+      "type": "http",
+      "url": "https://mcp.etherscan.io/mcp/"
+    },
+    "github": {
+      "headers": {
+        "Authorization": "Bearer ${MCP_GITHUB_PAT}"
+      },
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "eur-lex": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@cyanheads/eur-lex-mcp-server@0.21.0"
+      ]
+    },
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "env": {
+        "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+      },
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@4.9.9"
+      ]
+    },
+    "docs-rag": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--project",
+        ".docs-rag/app",
+        "python",
+        "-m",
+        "docs_rag.server"
+      ],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": "../venv"
+      }
     }
+  }
 }
