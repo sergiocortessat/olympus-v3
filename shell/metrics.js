@@ -35,6 +35,21 @@ function normalizeHeaders(content) {
     return content;
 }
 
+function styleReportHeader(html) {
+    const pattern = /(^[ \t]*header\.hero[ \t]*\{)([^}]*)(\})/m;
+    const match = pattern.exec(html);
+    if (!match) {
+        throw new Error("SCC output does not contain the expected header.hero style rule.");
+    }
+    const indentation = match[1].match(/^[ \t]*/)[0];
+    const body = match[2].trimEnd();
+    const declaration = indentation + "  background: #808080;";
+    const rule = body
+        ? match[1] + body + "\n" + declaration + "\n" + indentation + match[3]
+        : match[1] + "\n" + declaration + "\n" + indentation + match[3];
+    return html.slice(0, match.index) + rule + html.slice(match.index + match[0].length);
+}
+
 function main() {
     const {values, positionals} = parseArgs({
         allowPositionals: true,
@@ -136,8 +151,9 @@ function main() {
             "--report-skip",
             "cocomo,locomo,hotspots,coupling,authors,timeline,uloc,linelength,card",
         ]);
+        const reportHtml = styleReportHeader(fs.readFileSync(report, "utf8"));
         fs.mkdirSync(path.dirname(output), {recursive: true});
-        fs.copyFileSync(report, output);
+        fs.writeFileSync(output, reportHtml);
         const total = counts.reduce((sum, file) => sum + file.Code, 0);
         console.log(
             "Wrote " +
